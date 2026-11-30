@@ -1,0 +1,13 @@
+# Vivado / Vitis (logs, journals, crash files, temporary folders)
+*.jou
+*.log
+*.str
+vivado/vivado*
+vivado/.crash*
+.Xil/
+vivado/build/
+
+# EDF flow (generated: System Device Tree, wic images, sdtgen temporary files)
+os/edf/sdt/
+os/edf/images/
+os/edf/.crash*

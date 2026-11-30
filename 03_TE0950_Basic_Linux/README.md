@@ -3,7 +3,7 @@
 > [!WARNING]
 > **PetaLinux 2026.2 is the last version of PetaLinux.** AMD is moving embedded Linux development to the **Embedded Development Framework (EDF)**. Please plan to migrate your designs to the EDF flow.
 >
-> A project using the EDF flow for the TE0950 will be created soon in this repository.
+> The same project migrated to the EDF flow for the TE0950 is provided in this repository: [06_TE0950_Basic_Linux_EDF](../06_TE0950_Basic_Linux_EDF).
 
 In this example we are using the design from <a href="../02_TE0950_basic_DDR/">02_TE0950_DDR</a> and building Linux using PetaLinux 2026.2 for this platform
 
