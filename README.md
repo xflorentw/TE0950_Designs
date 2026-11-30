@@ -27,7 +27,7 @@ The following table list the different designs/tutorials and the tool versions t
  </tr>
  <tr>
     <td align="center"><a href="./04_AMD_Vivado_Custom_Configurable_Example/">AMD Vivado Custom Configurable Example Design</a></td>
-    <td align="center">2025.2</td>
+    <td align="center">2026.2</td>
     <td align="center">Example of a Custom Configurable Example Design for AMD Vivado which can create
       an extensible platform for custom boards for use in Vitis Acceleration flow</td>
  </tr>
@@ -37,7 +37,7 @@ The following table list the different designs/tutorials and the tool versions t
     <td align="center">Example of a Vitis Acceleration on TE0950 including AIE + PS + HLS kernels</td>
  </tr>
    <tr>
-    <td align="center"><a href="./06_TE0950_Basic_Linux_EDF/">TE0950 Basic Acceleration</a></td>
+    <td align="center"><a href="./06_TE0950_Basic_Linux_EDF/">TE0950 Basic Linux (Yocto)</a></td>
     <td align="center">2026.2</td>
     <td align="center">Basic design (with DDR) running Linux (built with EDF)</td>
  </tr>

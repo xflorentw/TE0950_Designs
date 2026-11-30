@@ -27,7 +27,6 @@ proc getSupportedBoards {} {
 }
 
 proc addOptions {DESIGNOBJ PROJECT_PARAM.PART} {
-    lappend x [dict create name "Include_LPDDR" type "bool" value "true" enabled false]
 	lappend x [dict create name "Include_DDR" type "bool" value "true" enabled false]
 	lappend x [dict create name "Include_AIE" type "bool" value "false" enabled true]
     lappend x [dict create name "Clock_Options" type "string" value "clk_out1 156.250000 0 true" enabled true]

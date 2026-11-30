@@ -10,4 +10,4 @@ set_param ced.repoPaths [list "<path_to_downloaded_repo>"]
 For more information about this example, check out the following [Hackster.io article](https://www.hackster.io/florent-werbrouck/05-create-your-custom-configurable-example-design-in-vivado-5472f1):
 https://www.hackster.io/florent-werbrouck/05-create-your-custom-configurable-example-design-in-vivado-5472f1
 
-<p class="sphinxhide" align="center"><sub>Copyright © 2025 Florent Werbrouck</sub></p>
+<p class="sphinxhide" align="center"><sub>Copyright © 2025 - 2026 Florent Werbrouck</sub></p>

@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 # ########################################################################
 
-proc create_root_design {currentDir design_name use_lpddr clk_options irqs use_aie} {
+proc create_root_design {currentDir design_name clk_options irqs use_aie} {
 
 	puts "create_root_design"
 
@@ -13,7 +13,6 @@ proc create_root_design {currentDir design_name use_lpddr clk_options irqs use_a
 
 	puts "INFO: selected design_name:: $design_name"
 	puts "INFO: selected Interrupts:: $irqs"
-	puts "INFO: selected Include_LPDDR:: $use_lpddr"
 	puts "INFO: selected Clock_Options:: $clk_options"
 	puts "INFO: selected Include_AIE:: $use_aie"
 	
@@ -361,54 +360,6 @@ proc create_root_design {currentDir design_name use_lpddr clk_options irqs use_a
 }
 
 
-	if { $use_lpddr } {
-
-		puts "INFO: lpddr4 selected"
-		set_property -dict [list CONFIG.NUM_NMI {2}] [get_bd_cells cips_noc]
-		
-		if {$use_aie } {
-	
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI { read_bw {128} write_bw {128}} M00_AXI { read_bw {5} write_bw {5} read_avg_burst {4} write_avg_burst {4}} M00_INI { read_bw {128} write_bw {128}} }] [get_bd_intf_pins /cips_noc/S00_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI { read_bw {128} write_bw {128}} M00_AXI { read_bw {5} write_bw {5} read_avg_burst {4} write_avg_burst {4}} M00_INI { read_bw {128} write_bw {128}} }] [get_bd_intf_pins /cips_noc/S01_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI { read_bw {128} write_bw {128}} M00_AXI { read_bw {5} write_bw {5} read_avg_burst {4} write_avg_burst {4}} M00_INI { read_bw {128} write_bw {128}} }] [get_bd_intf_pins /cips_noc/S02_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI { read_bw {128} write_bw {128}} M00_AXI { read_bw {5} write_bw {5} read_avg_burst {4} write_avg_burst {4}} M00_INI { read_bw {128} write_bw {128}} }] [get_bd_intf_pins /cips_noc/S03_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI { read_bw {128} write_bw {128}} M00_INI { read_bw {128} write_bw {128}} }] [get_bd_intf_pins /cips_noc/S04_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI { read_bw {128} write_bw {128}} M00_INI { read_bw {128} write_bw {128}} }] [get_bd_intf_pins /cips_noc/S05_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI { read_bw {128} write_bw {128}} M00_INI { read_bw {128} write_bw {128}} }] [get_bd_intf_pins /cips_noc/S06_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI { read_bw {128} write_bw {128}} M00_AXI { read_bw {5} write_bw {5} read_avg_burst {4} write_avg_burst {4}} M00_INI { read_bw {128} write_bw {128}} }] [get_bd_intf_pins /cips_noc/S07_AXI]
-			
-			if { $slr_cnt > 1 } {
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI {read_bw {500} write_bw {500}} M00_AXI {read_bw {5} write_bw {5} read_avg_burst {4} write_avg_burst {4}} M00_INI {read_bw {128} write_bw {128}}}] [get_bd_intf_pins /cips_noc/S08_AXI]
-			}
-			
-		
-		} else {
-			
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI {read_bw {128} write_bw {128}} M00_INI {read_bw {128} write_bw {128}}}] [get_bd_intf_pins /cips_noc/S00_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI {read_bw {128} write_bw {128}} M00_INI {read_bw {128} write_bw {128}}}] [get_bd_intf_pins /cips_noc/S01_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI {read_bw {128} write_bw {128}} M00_INI {read_bw {128} write_bw {128}}}] [get_bd_intf_pins /cips_noc/S02_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI {read_bw {128} write_bw {128}} M00_INI {read_bw {128} write_bw {128}}}] [get_bd_intf_pins /cips_noc/S03_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI {read_bw {128} write_bw {128}} M00_INI {read_bw {128} write_bw {128}}}] [get_bd_intf_pins /cips_noc/S04_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI {read_bw {128} write_bw {128}} M00_INI {read_bw {128} write_bw {128}}}] [get_bd_intf_pins /cips_noc/S05_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI {read_bw {128} write_bw {128}} M00_INI {read_bw {128} write_bw {128}}}] [get_bd_intf_pins /cips_noc/S06_AXI]
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI {read_bw {128} write_bw {128}} M00_INI {read_bw {128} write_bw {128}}}] [get_bd_intf_pins /cips_noc/S07_AXI]
-			
-			if { $slr_cnt > 1 } {
-			set_property -dict [list CONFIG.CONNECTIONS {M01_INI {read_bw {128} write_bw {128}} M00_INI {read_bw {128} write_bw {128}}}] [get_bd_intf_pins /cips_noc/S08_AXI]
-		
-			}}
-
-		create_bd_cell -type ip -vlnv xilinx.com:ip:axi_noc:* noc_lpddr4
-		
-		set_property -dict [list CONFIG.NUM_SI {0} CONFIG.NUM_MI {0} CONFIG.NUM_NSI {1} CONFIG.NUM_CLKS {0} CONFIG.NUM_MC {1} CONFIG.NUM_MCP {1} CONFIG.CONTROLLERTYPE {LPDDR4_SDRAM} CONFIG.MC_CHAN_REGION0 {DDR_CH1} CONFIG.MC_NO_CHANNELS {Dual} ] [get_bd_cells noc_lpddr4]
-		set_property -dict [list CONFIG.CONNECTIONS {MC_0 { read_bw {1720} write_bw {1720} read_avg_burst {4} write_avg_burst {4}} }] [get_bd_intf_pins /noc_lpddr4/S00_INI]
-
-		make_bd_intf_pins_external  [get_bd_intf_pins noc_lpddr4/CH0_LPDDR4_0] [get_bd_intf_pins noc_lpddr4/sys_clk0] [get_bd_intf_pins noc_lpddr4/CH1_LPDDR4_0]
-
-		connect_bd_intf_net [get_bd_intf_pins cips_noc/M01_INI] [get_bd_intf_pins noc_lpddr4/S00_INI] 
-
-	}
-
 	assign_bd_address
 	
 	catch {
@@ -440,38 +391,6 @@ if { [dict exists $options $clk_options_param] } {
 	set clk_options [ dict get $options $clk_options_param ]
 }
 
-# By default all available memory will be used. Here user choice is disabled
-# Versal Prime Series ES1 : xcvm1102-sfva784* & Versal AI Edge Series ES1 : xcve2302-sfva784* parts do not support both LPDDR4 and DDR4 as the available MRMAC on the device is 1.
-# Filterig unsupported parts for lpddr4
-
-set fpga_part_prop [debug::dump_part_properties [get_property PART [current_project ]]]
-
-set ddrmc_flag 1
-set io_flag 1
-
-foreach ddrmc_prop $fpga_part_prop {
-
-	if {([regexp "DDRMC" [lindex $ddrmc_prop 1 ]] == 1) && ([lindex $ddrmc_prop 3 ] < 2) } {
-		set ddrmc_flag 0
-	} elseif {$ddrmc_flag == 1} {
-		set ddrmc_flag 1
-	}
-}
-
-
-foreach io_prop $fpga_part_prop {
-	if {([regexp "Io" [lindex $io_prop 1 ]] == 1) && ([lindex $io_prop 3 ] < 324)} {
-		set io_flag 0
-	} elseif {$io_flag == 1} {
-		set io_flag 1
-	}
-}
-
-if {( $ddrmc_flag == 0 ) || ($io_flag == 0) } {
-	set use_lpddr 0
-} else {
-	set use_lpddr 1
-}
 
 
 set aie "Include_AIE.VALUE"
@@ -490,7 +409,7 @@ if { [dict exists $options $irqs_param] } {
 }
 
 
-create_root_design $currentDir $design_name $use_lpddr $clk_options $irqs $use_aie
+create_root_design $currentDir $design_name $clk_options $irqs $use_aie
 open_bd_design [get_bd_files $design_name]
 
 set_param project.replaceDontTouchWithKeepHierarchySoft 0
@@ -535,15 +454,13 @@ if { $irqs eq "63" } {
 }
 
 
+# 2026.2 alignment: TLM sim model when AIE is used, RTL otherwise
+set sim_model [expr {$use_aie ? "tlm" : "rtl"}]
+
 	
-set_property PFM.AXI_PORT {S00_AXI {memport "S_AXI_NOC" sptag "DDR"} S01_AXI {memport "S_AXI_NOC" sptag "DDR"} S02_AXI {memport "S_AXI_NOC" sptag "DDR"} S03_AXI {memport "S_AXI_NOC" sptag "DDR"} S04_AXI {memport "S_AXI_NOC" sptag "DDR"} S05_AXI {memport "S_AXI_NOC" sptag "DDR"} S06_AXI {memport "S_AXI_NOC" sptag "DDR"} S07_AXI {memport "S_AXI_NOC" sptag "DDR"} S08_AXI {memport "S_AXI_NOC" sptag "DDR"} S09_AXI {memport "S_AXI_NOC" sptag "DDR"} S10_AXI {memport "S_AXI_NOC" sptag "DDR"} S11_AXI {memport "S_AXI_NOC" sptag "DDR"} S12_AXI {memport "S_AXI_NOC" sptag "DDR"} S13_AXI {memport "S_AXI_NOC" sptag "DDR"}} [get_bd_cells /noc_ddr4]
+set_property PFM.AXI_PORT {S00_AXI {memport "S_AXI_NOC" sptag "DDR"} S01_AXI {memport "S_AXI_NOC" sptag "DDR"} S02_AXI {memport "S_AXI_NOC" sptag "DDR"} S03_AXI {memport "S_AXI_NOC" sptag "DDR"} S04_AXI {memport "S_AXI_NOC" sptag "DDR"} S05_AXI {memport "S_AXI_NOC" sptag "DDR"} S06_AXI {memport "S_AXI_NOC" sptag "DDR"} S07_AXI {memport "S_AXI_NOC" sptag "DDR"} S08_AXI {memport "S_AXI_NOC" sptag "DDR"} S09_AXI {memport "S_AXI_NOC" sptag "DDR"} S10_AXI {memport "S_AXI_NOC" sptag "DDR"}} [get_bd_cells /noc_ddr4]
 
-if { $use_lpddr } {
-	set_property PFM.AXI_PORT {S00_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S01_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S02_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S03_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S04_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S05_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S06_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S07_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S08_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S09_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S10_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S11_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S12_AXI {memport "S_AXI_NOC" sptag "LPDDR"} S13_AXI {memport "S_AXI_NOC" sptag "LPDDR"}} [get_bd_cells /noc_lpddr4]
-	set_property SELECTED_SIM_MODEL tlm [get_bd_cells /noc_lpddr4]
-}
-
-set_property SELECTED_SIM_MODEL tlm [get_bd_cells /noc_ddr4]
+set_property SELECTED_SIM_MODEL $sim_model [get_bd_cells /noc_ddr4]
 set_property PFM_NAME  $pfmName [get_files ${design_name}.bd]
 
 
@@ -623,9 +540,9 @@ if { $use_aie == "true" } {
 		"linktotype_comment_0":"bd_design" }
 }
 
-set_property preferred_sim_model tlm [current_project]
-set_property SELECTED_SIM_MODEL tlm [get_bd_cells /CIPS_0]
-set_property SELECTED_SIM_MODEL tlm [get_bd_cells /cips_noc]
+set_property preferred_sim_model $sim_model [current_project]
+set_property SELECTED_SIM_MODEL $sim_model [get_bd_cells /CIPS_0]
+set_property SELECTED_SIM_MODEL $sim_model [get_bd_cells /cips_noc]
 
 puts "INFO: Platform creation completed!"
 set_param project.replaceDontTouchWithKeepHierarchySoft 0
