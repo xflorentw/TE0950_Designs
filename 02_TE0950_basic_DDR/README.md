@@ -9,8 +9,6 @@ In this first section we are creating a minimal Vivado project which will only i
 
 1. Create a new Vivado project targeting the TE0950. You can get the board files from Trenz ( [TE Board Part Files - Public Docs - Trenz Electronic Wiki](https://wiki.trenz-electronic.de/display/PD/TE+Board+Part+Files))
 
-> Note: There is an issue in the Trenz board file which produces a DRC error in 2026.2. Error and fix are repported on [Trenz Forums](https://forum.trenz-electronic.de/index.php/topic,2954.msg11328.html)
-
 2. Create a block design
 
 3. Add a CIPS IP

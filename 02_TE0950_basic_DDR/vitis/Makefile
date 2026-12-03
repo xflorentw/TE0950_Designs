@@ -21,7 +21,7 @@ DEVICE_NAME ?= xcve2302-sfva784-1LP-e-S
 # =========================================================
 BOARD_VENDOR:=trenz.biz
 BOARD_LABEL:=te0950_23_1lse
-BOARD_VER:=1.3
+BOARD_VER:=1.2
 
 # =========================================================
 # SOURCE DIRECTORIES

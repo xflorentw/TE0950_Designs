@@ -7,7 +7,7 @@ In this example we are using the same design as <a href="../03_TE0950_Basic_Linu
 | Item | Requirement |
 |---|---|
 | Vivado / Vitis | 2026.2 (Vivado to build the design, Vitis for `sdtgen`) |
-| Board files | Trenz TE0950 board part **1.2** installed in your board repository with the workaround mentioned in [02_TE0950_basic_DDR](../02_TE0950_basic_DDR) |
+| Board files | Trenz TE0950 board part **1.2** installed in your board repository |
 | Host | Linux host supported by Yocto (see the [EDF documentation](https://edf.docs.amd.com/en/latest/downloads.html#supported-linux-host-distributions)), `git`, `python3`, `curl`, `xz` and the other [Yocto host packages](https://edf.docs.amd.com/en/latest/yocto/setting-up-the-yocto-environment.html) |
 | Network | Access to `github.com`, `storage.googleapis.com` and `edf.amd.com` (EDF sources, the `repo` tool, the downloads and the shared state cache mirrors) |
 | Disk | About 50 GB for a build reusing the AMD shared state cache. A local disk is required (**not NFS**) |
